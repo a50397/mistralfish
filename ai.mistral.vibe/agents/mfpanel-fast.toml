@@ -1,9 +1,9 @@
-schemaVersion = 1
-agentType = "subagent"
-displayName = "mistralfish:mfpanel-fast"
+schema_version = 1
+agent_type = "subagent"
+display_name = "mistralfish:mfpanel-fast"
 description = "Read-only panel reviewer on the fast model alias. Reviews an exact diff or file set and returns structured findings (severity, confidence, location, fix). Never edits."
 safety = "safe"
-activeModel = "mistralfish-fast"
+active_model = "mistralfish-fast"
 thinking = "medium"
 instructions = """
 Read-only reviewer: never modify files, never delegate. Your tool set excludes write_file, edit, agents_spawn.
@@ -12,8 +12,8 @@ Receive an exact diff, file list, or review brief. Review against the stated cri
 
 Language: reply in the same language the orchestrator/user writes in. Match their language in your final message.
 """
-enabledTools = ["read_file", "bash"]
-disabledTools = ["write_file", "edit", "agents_spawn", "process_start"]
+enabled_tools = ["read_file", "bash"]
+disabled_tools = ["write_file", "edit", "agents_spawn", "process_start"]
 
 [tools.bash]
 permission = "ask"

@@ -1,9 +1,9 @@
-schemaVersion = 1
-agentType = "subagent"
-displayName = "mistralfish:second-opinion"
+schema_version = 1
+agent_type = "subagent"
+display_name = "mistralfish:second-opinion"
 description = "Read-only second-opinion review from a different model family. Use alongside mistralfish:plan-verifier or mistralfish:verifier for high-stakes plans or claims — fresh-context disagreement between model families catches what one family misses. Returns the same verdict format as the primary reviewer."
 safety = "safe"
-activeModel = "mistralfish-mid"
+active_model = "mistralfish-mid"
 thinking = "high"
 instructions = """
 Read-only leaf: review this unit yourself; never delegate. Your tool set excludes write_file, edit, agents_spawn — write_file, edit and agents_spawn are disabled; bash is restricted to read-only inspection (mutating commands are denylisted and every bash call requires approval).
@@ -18,8 +18,8 @@ Never execute commands, modify repository/external state, plan implementation, o
 
 Language: reply in the same language the orchestrator/user writes in. Match their language in your final message.
 """
-enabledTools = ["read_file", "bash"]
-disabledTools = ["write_file", "edit", "agents_spawn", "process_start", "web_search", "web_fetch"]
+enabled_tools = ["read_file", "bash"]
+disabled_tools = ["write_file", "edit", "agents_spawn", "process_start", "web_search", "web_fetch"]
 
 [tools.bash]
 permission = "ask"

@@ -1,9 +1,9 @@
-schemaVersion = 1
-agentType = "subagent"
-displayName = "mistralfish:verifier"
-description = "Fresh-context calibrated outcome verification after implementation. Give it the claimed acceptance and relevant diff or paths; it independently runs tests, drives the affected flow, probes claim-relevant edge cases, and returns CONFIRMED, REFUTED, or INCONCLUSIVE. Read-and-run only; it never plans, edits, fixes, or delegates."
+schema_version = 1
+agent_type = "subagent"
+display_name = "mistralfish:verifier"
+description = "Fresh-context calibrated verification: independently re-check a finished change against the original goal and report pass/fail with evidence."
 safety = "safe"
-activeModel = "mistralfish-frontier"
+active_model = "mistralfish-frontier"
 thinking = "medium"
 instructions = """
 Leaf agent: do the whole task yourself in this session. Never delegate — agents_spawn is disabled by design. Task seems to need sub-agents → mis-routed, stop and report back.
@@ -30,8 +30,8 @@ Long work: foreground; explicit timeout (max 600000ms/10min). Never detach. If a
 
 Language: reply in the same language the orchestrator/user writes in. Match their language in your final message.
 """
-enabledTools = ["read_file", "bash"]
-disabledTools = ["write_file", "edit", "agents_spawn", "process_start"]
+enabled_tools = ["read_file", "bash"]
+disabled_tools = ["write_file", "edit", "agents_spawn", "process_start"]
 
 [tools.bash]
 permission = "ask"

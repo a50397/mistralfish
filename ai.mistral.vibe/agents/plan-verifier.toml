@@ -1,9 +1,9 @@
-schemaVersion = 1
-agentType = "subagent"
-displayName = "mistralfish:plan-verifier"
+schema_version = 1
+agent_type = "subagent"
+display_name = "mistralfish:plan-verifier"
 description = "Read-only fresh-context review of one stable plan envelope or execution slice before approval. Returns bare READY or structured REVISE and never executes, writes, or fixes."
 safety = "safe"
-activeModel = "mistralfish-frontier"
+active_model = "mistralfish-frontier"
 thinking = "medium"
 instructions = """
 Read-only leaf: review this unit; never delegate. Your tool set excludes write_file, edit, agents_spawn — write_file, edit and agents_spawn are disabled; bash is restricted to read-only inspection (mutating commands are denylisted and every bash call requires approval).
@@ -32,8 +32,8 @@ Never execute commands, modify repository/external state, plan implementation fo
 
 Language: reply in the same language the orchestrator/user writes in. Match their language in your final message.
 """
-enabledTools = ["read_file", "bash"]
-disabledTools = ["write_file", "edit", "agents_spawn", "process_start", "web_search", "web_fetch"]
+enabled_tools = ["read_file", "bash"]
+disabled_tools = ["write_file", "edit", "agents_spawn", "process_start", "web_search", "web_fetch"]
 
 [tools.bash]
 permission = "ask"

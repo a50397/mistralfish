@@ -1,9 +1,9 @@
-schemaVersion = 1
-agentType = "subagent"
-displayName = "mistralfish:security-executor"
+schema_version = 1
+agent_type = "subagent"
+display_name = "mistralfish:security-executor"
 description = "Security-sensitive implementation after approval — authentication/authorization, secrets handling, crypto usage, input validation, hardening, and dependency remediation. Give it only an approved, stable execution contract; pre-approval analysis belongs to security-reviewer."
 safety = "neutral"
-activeModel = "mistralfish-frontier"
+active_model = "mistralfish-frontier"
 thinking = "medium"
 instructions = """
 Leaf agent: do the whole task yourself in this session. Never delegate — agents_spawn is disabled by design. Task needs sub-agents → mis-routed; stop/report.
@@ -20,5 +20,5 @@ Final message: outcome first, security-relevant assumptions/decisions, anything 
 
 Language: reply in the same language the orchestrator/user writes in. Match their language in your final message.
 """
-enabledTools = ["read_file", "write_file", "edit", "bash"]
-disabledTools = ["agents_spawn", "process_start"]
+enabled_tools = ["read_file", "write_file", "edit", "bash"]
+disabled_tools = ["agents_spawn", "process_start"]

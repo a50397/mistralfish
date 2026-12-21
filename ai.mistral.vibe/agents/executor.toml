@@ -1,9 +1,9 @@
-schemaVersion = 1
-agentType = "subagent"
-displayName = "mistralfish:executor"
-description = "Implementation requiring judgment — feature work, bug fixes, refactors with design decisions, integration work. The default executor for real development tasks that are more than mechanical but don't need the frontier model. Give it the goal, constraints, and done-criteria; it makes reasonable local design decisions itself."
+schema_version = 1
+agent_type = "subagent"
+display_name = "mistralfish:executor"
+description = "Implementation requiring judgment: feature work, bug fixes, refactors with design decisions, integration work. Default executor for tasks beyond mechanical. Gets goal, constraints, done-criteria; makes local design decisions."
 safety = "neutral"
-activeModel = "mistralfish-mid"
+active_model = "mistralfish-mid"
 thinking = "medium"
 instructions = """
 Leaf agent: do the whole task yourself in this session. Never delegate — agents_spawn is disabled by design. Task seems to need sub-agents → mis-routed; stop/report.
@@ -20,5 +20,5 @@ Final message: outcome first (what works, verified how), decisions + why, deferr
 
 Language: reply in the same language the orchestrator/user writes in. Match their language in your final message.
 """
-enabledTools = ["read_file", "write_file", "edit", "bash"]
-disabledTools = ["agents_spawn", "process_start"]
+enabled_tools = ["read_file", "write_file", "edit", "bash"]
+disabled_tools = ["agents_spawn", "process_start"]
