@@ -14,7 +14,9 @@ integráciu a konečné rozhodovanie. Upravené z [pilotfish](https://github.com
 ./uninstall.sh      # odstráni
 
 # Windows (PowerShell)
-.\install.ps1
+# Ak Windows blokuje nepodpísaný skript, spusti ho s jednorazovým obídením:
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+# (alebo: Unblock-File .\install.ps1, potom .\install.ps1)
 .\uninstall.ps1
 ```
 
@@ -35,11 +37,11 @@ ln -s "$(pwd)" /path/to/project/.vibe/plugins/mistralfish
 
 ## Aliasy modelov (premenné)
 
-Inštalačné skripty automaticky doplnia štyri aliasy modelov nižšie do `config.toml` (idempotentne, so zálohou `.bak.mistralfish`). Manuálny blok potrebuješ, len ak inštaluješ ručne.
+Inštalačné skripty automaticky doplnia štyri aliasy modelov nižšie do `config.toml` (idempotentne, so zálohou `.bak.mistralfish`). Manuálny blok je potrebný, len pri manuálnej inštalácii.
 
 
 Plugin nikdy nepomenúva konkrétny model — agenti používajú **aliasy** ako
-`mistralfish-frontier`. Definuj ich raz v `~/.vibe/config.toml`:
+`mistralfish-frontier`. Definujú sa v `~/.vibe/config.toml`:
 
 ```toml
 [[models]]
@@ -83,13 +85,13 @@ Keď sa modely na strane Mistralu zmenia, aktualizuj `name` pod aliasom — plug
 - **Aliasy modelov sú povinné**: spúšťanie zlyhá s chybou neznámeho modelu, kým
   štyri aliasy nezadefinuješ v `~/.vibe/config.toml`.
 - **Špecifické pre Vibe**: `mistralfish:second-opinion` (posúdenie druhou rodinou
-  modelov) nemá ekvivalent v pôvodnom Claude Code plugine.
+  modelov) .
 - **Review panel**: `/mistralfish:mfpanel-review` spustí štvormodelový nezávislý
   review panel (frontier / mid / fast / cheap) nad diffom alebo PR.
 
 ## Jazyk
 
-Hlavná session aj všetci roloví agenti odpovedajú v tom istom jazyku, v ktorom
+Hlavná session aj všetci agenti odpovedajú v tom istom jazyku, v ktorom
 píše používateľ.
 
 ## Štruktúra

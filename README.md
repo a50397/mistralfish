@@ -16,7 +16,9 @@ and final judgment. Adapted from [pilotfish](https://github.com/Nanako0129/pilot
 ./uninstall.sh      # removes it
 
 # Windows (PowerShell)
-.\install.ps1
+# If Windows blocks the unsigned script, run it with a one-off bypass:
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+# (or: Unblock-File .\install.ps1, then .\install.ps1)
 .\uninstall.ps1
 ```
 
@@ -90,7 +92,7 @@ alias — the plugin files never change.
 - **Model aliases required**: spawning fails with an unknown-model error until
   the four aliases are defined in `~/.vibe/config.toml` (see above).
 - **Vibe-specific addition**: `mistralfish:second-opinion` (cross-model-family
-  review) has no equivalent in the original Claude Code plugin; the main session
+  review); the main session
   reconciles its verdict with the primary reviewer's.
 - **Review panel**: load `/mistralfish:mfpanel-review` to run the four-model
   independent review panel (frontier / mid / fast / cheap) over a diff or PR and
