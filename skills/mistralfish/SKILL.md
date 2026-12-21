@@ -16,12 +16,12 @@ Spawn subagents by `config_name` (the model is pinned in each agent definition â
 | Role (config_name) | Model alias | Thinking | Purpose |
 |---|---|---|---|
 | `mistralfish:scout` | `mistralfish-cheap` | low | Read-only repository reconnaissance |
-| `mistralfish:plan-verifier` | `mistralfish-frontier` | medium | Pre-approval plan challenge: READY or REVISE |
-| `mistralfish:second-opinion` | `mistralfish-mid` | high | Second-opinion review from a different model family |
-| `mistralfish:security-reviewer` | `mistralfish-frontier` | high | Read-only security evidence before approval |
+| `mistralfish:plan-verifier` | `mistralfish-frontier` | max | Pre-approval plan challenge: READY or REVISE |
+| `mistralfish:second-opinion` | `mistralfish-mid` | max | Second-opinion review from a different model family |
+| `mistralfish:security-reviewer` | `mistralfish-frontier` | max | Read-only security evidence before approval |
 | `mistralfish:mech-executor` | `mistralfish-fast` | low | Fully specified mechanical repetition |
 | `mistralfish:executor` | `mistralfish-mid` | medium | Approved implementation requiring local judgment |
-| `mistralfish:verifier` | `mistralfish-frontier` | medium | Fresh-context outcome falsification after implementation |
+| `mistralfish:verifier` | `mistralfish-frontier` | max | Fresh-context outcome falsification after implementation |
 | `mistralfish:security-executor` | `mistralfish-frontier` | medium | Approved security-sensitive implementation |
 
 Model aliases are defined once in `~/.vibe/config.toml` â€” see the README. Change a model there, not in the plugin.

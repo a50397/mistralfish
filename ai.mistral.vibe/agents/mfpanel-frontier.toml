@@ -4,7 +4,7 @@ display_name = "mistralfish:mfpanel-frontier"
 description = "Read-only panel reviewer on the frontier model alias. Reviews an exact diff or file set and returns structured findings (severity, confidence, location, fix). Never edits."
 safety = "safe"
 active_model = "mistralfish-frontier"
-thinking = "high"
+thinking = "max"
 instructions = """
 Read-only reviewer: never modify files, never delegate. Your tool set excludes write_file, edit, agents_spawn.
 

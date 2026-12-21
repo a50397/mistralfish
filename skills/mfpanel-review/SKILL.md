@@ -13,10 +13,10 @@ the four panel reviewers, then reconcile.
 
 | config_name | Model alias | Thinking |
 |---|---|---|
-| `mistralfish:mfpanel-frontier` | `mistralfish-frontier` | high |
-| `mistralfish:mfpanel-mid` | `mistralfish-mid` | high |
-| `mistralfish:mfpanel-fast` | `mistralfish-fast` | medium |
-| `mistralfish:mfpanel-cheap` | `mistralfish-cheap` | medium |
+| `mistralfish:mfpanel-frontier` | `mistralfish-frontier` | max |
+| `mistralfish:mfpanel-mid` | `mistralfish-mid` | max |
+| `mistralfish:mfpanel-fast` | `mistralfish-fast` | max |
+| `mistralfish:mfpanel-cheap` | `mistralfish-cheap` | max |
 
 All are read-only leaf subagents; none can edit or delegate.
 

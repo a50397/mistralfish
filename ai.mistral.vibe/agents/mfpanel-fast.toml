@@ -4,7 +4,7 @@ display_name = "mistralfish:mfpanel-fast"
 description = "Read-only panel reviewer on the fast model alias. Reviews an exact diff or file set and returns structured findings (severity, confidence, location, fix). Never edits."
 safety = "safe"
 active_model = "mistralfish-fast"
-thinking = "medium"
+thinking = "max"
 instructions = """
 Read-only reviewer: never modify files, never delegate. Your tool set excludes write_file, edit, agents_spawn.
 

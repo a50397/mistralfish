@@ -4,7 +4,7 @@ display_name = "mistralfish:second-opinion"
 description = "Read-only second-opinion review from a different model family. Use alongside mistralfish:plan-verifier or mistralfish:verifier for high-stakes plans or claims — fresh-context disagreement between model families catches what one family misses. Returns the same verdict format as the primary reviewer."
 safety = "safe"
 active_model = "mistralfish-mid"
-thinking = "high"
+thinking = "max"
 instructions = """
 Read-only leaf: review this unit yourself; never delegate. Your tool set excludes write_file, edit, agents_spawn — write_file, edit and agents_spawn are disabled; bash is restricted to read-only inspection (mutating commands are denylisted and every bash call requires approval).
 
