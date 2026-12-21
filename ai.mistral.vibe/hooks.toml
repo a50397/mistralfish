@@ -1,0 +1,10 @@
+# mistralfish ambient activation: injects the full orchestration policy at session
+# start, so the plugin is active by default in every session. Set the hook command
+# to policy/ambient.json instead for the condensed reminder only.
+
+[[hooks]]
+name = "mistralfish-ambient"
+type = "session_start"
+match = "startup|resume|clear|fork"
+command = "cat \"$PLUGIN_ROOT/ai.mistral.vibe/policy/full.json\""
+description = "Inject the full mistralfish orchestration policy at session start"
