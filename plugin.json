@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mistralfish",
   "version": "1.8.0-vibe.1",
-  "description": "Multi-model orchestration policy for Mistral Vibe. Routes bounded work to cheap role subagents while the main session keeps planning, approval, integration, and final judgment. Adapted from the Claude Code mistralfish plugin.",
+  "description": "Multi-model orchestration policy for Mistral Vibe. Routes bounded work to cheap role subagents while the main session keeps planning, approval, integration, and final judgment.",
   "author": {
     "name": "mistralfish contributors"
   },

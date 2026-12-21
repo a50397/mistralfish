@@ -34,8 +34,8 @@ provider = "mistral"
 alias = "mistralfish-frontier"
 
 [[models]]
-name = "glm-5.3"                  # via your GLM provider
-provider = "glm"
+name = "zai-glm-5-3-flash"     # GLM 5.3, hosted on Mistral
+provider = "mistral"
 alias = "mistralfish-mid"
 
 [[models]]
@@ -44,8 +44,8 @@ provider = "mistral"
 alias = "mistralfish-fast"
 
 [[models]]
-name = "deepseek-flash"      # via your DeepSeek provider
-provider = "deepseek"
+name = "deepseek-v4-1-flash-1017"  # DeepSeek V4.1 Flash, hosted on Mistral
+provider = "mistral"
 alias = "mistralfish-cheap"
 ```
 

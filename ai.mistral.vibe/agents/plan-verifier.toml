@@ -37,4 +37,4 @@ disabledTools = ["write_file", "edit", "agents_spawn", "process_start", "web_sea
 
 [tools.bash]
 permission = "ask"
-denylist = ["rm", "mv", "git push", "git reset", "git checkout", "git clean", "curl -X POST", "curl -X PUT", "curl -X DELETE", ">", ">>"]
+denylist = ["rm", "mv", "cp", "tee", "touch", "mkdir", "dd", "truncate", "sed -i", "patch", "git push", "git reset", "git checkout", "git clean", "git commit", "git apply", "git stash", "curl -X POST", "curl -X PUT", "curl -X PATCH", "curl -X DELETE", ">", ">>"]

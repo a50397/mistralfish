@@ -1,6 +1,6 @@
 schemaVersion = 1
 agentType = "subagent"
-displayName = "mistralfish:panel-cheap"
+displayName = "mistralfish:mfpanel-cheap"
 description = "Read-only panel reviewer on the cheap model alias. Reviews an exact diff or file set and returns structured findings (severity, confidence, location, fix). Never edits."
 safety = "safe"
 activeModel = "mistralfish-cheap"
@@ -17,4 +17,4 @@ disabledTools = ["write_file", "edit", "agents_spawn", "process_start"]
 
 [tools.bash]
 permission = "ask"
-denylist = ["rm", "mv", "git push", "git reset", "git checkout", "git clean", ">", ">>"]
+denylist = ["rm", "mv", "cp", "tee", "touch", "mkdir", "dd", "truncate", "sed -i", "patch", "git push", "git reset", "git checkout", "git clean", "git commit", "git apply", "git stash", "curl -X POST", "curl -X PUT", "curl -X PATCH", "curl -X DELETE", ">", ">>"]

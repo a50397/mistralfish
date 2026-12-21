@@ -4,16 +4,6 @@ Viacmodelová orchestračná policy pre Mistral Vibe, ktorá smeruje ohraničen�
 na lacné role subagentov, zatiaľ čo hlavná session ponecháva plánovanie, schvaľovanie,
 integráciu a konečné rozhodovanie. Upravené z [pilotfish](https://github.com/Nanako0129/pilotfish).
 
-## Čo sa zmenilo oproti pôvodnému Claude Code pluginu
-
-| mistralfish (Claude Code) | mistralfish (Vibe) |
-|---|---|
-| `.claude-plugin/plugin.json` + markdown agenti | Natívny Agent Plugins 1.0 `plugin.json` + TOML subagenti |
-| `Agent` tool s `model`/`effort` frontmatter | `agents.spawn` s `config_name`; model fixovaný ako `activeModel`, úsilie ako `thinking` |
-| SessionStart shell hook → blok v `CLAUDE.md` | `session_start` hook → `additional_context` + skill `/mistralfish` |
-| `opus` / `sonnet` / `haiku` | aliasy `mistralfish-frontier` / `mistralfish-mid` / `mistralfish-cheap` |
-| `disallowedTools: Agent` | `disabledTools = ["agents_spawn"]` |
-
 ## Inštalácia
 
 ### Skripty (odporúčané)
@@ -28,7 +18,9 @@ integráciu a konečné rozhodovanie. Upravené z [pilotfish](https://github.com
 .\uninstall.ps1
 ```
 
-Skripty rešpektujú `VIBE_HOME`. Potom spusti `/reload` (alebo `/reload-plugins`) vo Vibe.
+Skripty rešpektujú `VIBE_HOME`. 
+
+Potom spusti `/reload` (alebo `/reload-plugins`) vo Vibe.
 
 ### Manuálne
 
@@ -43,6 +35,9 @@ ln -s "$(pwd)" /path/to/project/.vibe/plugins/mistralfish
 
 ## Aliasy modelov (premenné)
 
+Inštalačné skripty automaticky doplnia štyri aliasy modelov nižšie do `config.toml` (idempotentne, so zálohou `.bak.mistralfish`). Manuálny blok potrebuješ, len ak inštaluješ ručne.
+
+
 Plugin nikdy nepomenúva konkrétny model — agenti používajú **aliasy** ako
 `mistralfish-frontier`. Definuj ich raz v `~/.vibe/config.toml`:
 
@@ -53,8 +48,8 @@ provider = "mistral"
 alias = "mistralfish-frontier"
 
 [[models]]
-name = "glm-5.3"                  # cez vášho GLM providera
-provider = "glm"
+name = "zai-glm-5-3-flash"     # GLM 5.3, hosted on Mistral
+provider = "mistral"
 alias = "mistralfish-mid"
 
 [[models]]
@@ -63,8 +58,8 @@ provider = "mistral"
 alias = "mistralfish-fast"
 
 [[models]]
-name = "deepseek-flash"      # cez vášho DeepSeek providera
-provider = "deepseek"
+name = "deepseek-v4-1-flash-1017"  # DeepSeek V4.1 Flash, hosted on Mistral
+provider = "mistral"
 alias = "mistralfish-cheap"
 ```
 
@@ -72,15 +67,15 @@ Keď sa modely na strane Mistralu zmenia, aktualizuj `name` pod aliasom — plug
 
 | Alias | Odporúčaný model | Používajú |
 |---|---|---|
-| `mistralfish-frontier` | Mistral Large 4 | plan-verifier, security-reviewer, verifier, security-executor |
-| `mistralfish-mid` | GLM 5.3 | executor, second-opinion |
-| `mistralfish-fast` | Mistral 5 Flash | mech-executor |
-| `mistralfish-cheap` | DeepSeek V4.1 Flash | scout |
+| `mistralfish-frontier` | Mistral Large 4 | plan-verifier, security-reviewer, verifier, security-executor, mfpanel-frontier |
+| `mistralfish-mid` | GLM 5.3 | executor, second-opinion, mfpanel-mid |
+| `mistralfish-fast` | Mistral 5 Flash | mech-executor, mfpanel-fast |
+| `mistralfish-cheap` | DeepSeek V4.1 Flash | scout, mfpanel-cheap |
 
 ## Použitie
 
-- **Aktívne automaticky**: po inštalácii do `~/.vibe/plugins/mistralfish` vstrekne
-  `session_start` hook kompletnú orch Analytickú policy do každej session
+- **Aktívne automaticky**: po inštalácii do `~/.vibe/plugins/mistralfish` injektuje
+  `session_start` hook kompletnú analytickú policy do každej session
   (startup, resume, clear, fork). Na kompletnú policy nie je potrebné `/mistralfish`.
 - **Policy na požiadanie**: skill sa dá načítať aj cez `/mistralfish`.
 - **Delegovanie**: subagenti sa spúšťajú podľa `config_name`, napr. `mistralfish:scout`,
@@ -89,7 +84,7 @@ Keď sa modely na strane Mistralu zmenia, aktualizuj `name` pod aliasom — plug
   štyri aliasy nezadefinuješ v `~/.vibe/config.toml`.
 - **Špecifické pre Vibe**: `mistralfish:second-opinion` (posúdenie druhou rodinou
   modelov) nemá ekvivalent v pôvodnom Claude Code plugine.
-- **Review panel**: `/mistralfish:panel-review` spustí štvormodelový nezávislý
+- **Review panel**: `/mistralfish:mfpanel-review` spustí štvormodelový nezávislý
   review panel (frontier / mid / fast / cheap) nad diffom alebo PR.
 
 ## Jazyk
@@ -107,7 +102,7 @@ mistralfish/ (koreň tohto repozitára)
 ├── install.ps1 / uninstall.ps1
 ├── skills/
 │   ├── mistralfish/SKILL.md
-│   └── panel-review/SKILL.md
+│   └── mfpanel-review/SKILL.md
 └── ai.mistral.vibe/
     ├── hooks.toml
     ├── policy/{full,ambient}.json

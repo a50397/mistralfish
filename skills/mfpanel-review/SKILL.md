@@ -1,5 +1,5 @@
 ---
-name: panel-review
+name: mfpanel-review
 description: "Multi-model review panel: freeze the change, spawn several read-only reviewers on different model aliases in parallel with identical input, then reconcile their findings. Use to review a diff, PR, or plugin change before merging."
 user-invocable: true
 ---
@@ -13,10 +13,10 @@ the four panel reviewers, then reconcile.
 
 | config_name | Model alias | Thinking |
 |---|---|---|
-| `mistralfish:panel-frontier` | `mistralfish-frontier` | high |
-| `mistralfish:panel-mid` | `mistralfish-mid` | high |
-| `mistralfish:panel-fast` | `mistralfish-fast` | medium |
-| `mistralfish:panel-cheap` | `mistralfish-cheap` | medium |
+| `mistralfish:mfpanel-frontier` | `mistralfish-frontier` | high |
+| `mistralfish:mfpanel-mid` | `mistralfish-mid` | high |
+| `mistralfish:mfpanel-fast` | `mistralfish-fast` | medium |
+| `mistralfish:mfpanel-cheap` | `mistralfish-cheap` | medium |
 
 All are read-only leaf subagents; none can edit or delegate.
 
