@@ -10,17 +10,35 @@ DEST="$VIBE_ROOT/plugins/mistralfish"
 CONFIG="$VIBE_ROOT/config.toml"
 
 if [ ! -f "$SRC/plugin.json" ]; then
-    echo "error: plugin.json not found next to this script — run it from the mistralfish repo" >&2
+    echo "error: plugin.json not found next to this script - run it from the mistralfish repo" >&2
     exit 1
 fi
 
 mkdir -p "$VIBE_ROOT/plugins"
-if [ -e "$DEST" ]; then
-    echo "mistralfish already installed at $DEST"
+if [ -L "$DEST" ]; then
+    echo "error: $DEST is a symlink; remove it first (the installer manages a real directory)" >&2
+    exit 1
+fi
+SRC_REAL="$(CDPATH= cd -- "$SRC" && pwd -P)"
+DEST_REAL="$(CDPATH= cd -- "$DEST" 2>/dev/null && pwd -P || true)"
+if [ -n "$DEST_REAL" ] && [ "$SRC_REAL" = "$DEST_REAL" ]; then
+    echo "error: source and destination are the same directory; run the installer from the repo checkout, not the installed copy" >&2
+    exit 1
+fi
+if [ -e "$DEST/plugin.json" ]; then already=1; else already=0; fi
+rm -rf "$DEST/ai.mistral.vibe" "$DEST/skills"
+mkdir -p "$DEST"
+cp -R "$SRC/plugin.json" "$SRC/ai.mistral.vibe" "$SRC/skills" "$SRC/LICENSE" "$DEST/"
+if [ "$already" = 1 ]; then
+    echo "updated mistralfish at $DEST"
 else
-    mkdir -p "$DEST"
-    cp -R "$SRC/plugin.json" "$SRC/ai.mistral.vibe" "$SRC/skills" "$SRC/LICENSE" "$DEST/"
     echo "installed mistralfish to $DEST"
+fi
+
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "warning: python3 not found - model aliases not added to $CONFIG; add the mistralfish-* aliases manually (see README)" >&2
+    echo "done. run /reload in Vibe (or start a new session)"
+    exit 0
 fi
 
 python3 - "$CONFIG" <<'PYEOF'

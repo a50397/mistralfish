@@ -7,7 +7,22 @@ user-invocable: true
 # mistralfish — Orchestration Policy for Mistral Vibe
 
 <!-- mistralfish-vibe:begin -->
-<!-- mistralfish v1.8.0-vibe.1 — adapted from the Claude Code mistralfish plugin -->
+<!-- mistralfish v1.8.1-vibe.1 — adapted from the Claude Code mistralfish plugin -->
+
+## Activation
+
+This policy is injected at session start by the plugin hook (startup, resume, clear, fork); it also lives in this skill. If it is NOT visibly active in your context — you are not asking clarification questions, not gating plans on explicit approval, not running red-first tests via `mistralfish:test-writer` — then load `/mistralfish` or reload the session. On a machine where the plugin was just installed or updated, ask the user to run the installer and `/reload`, then check that all `mistralfish:*` roles appear in the agent list; a missing role means its pinned model alias is absent from `~/.vibe/config.toml` — re-run `install.sh`/`install.ps1`.
+
+## NON-NEGOTIABLE GATES (main session; named `mistralfish:*` roles are exempt — see Roles)
+
+1. **You MUST ask a clarification question** (ask_user_question) whenever a request is ambiguous in a direction-changing way or is missing acceptance criteria. Never guess a direction-changing detail. In noninteractive runs, end with PAUSED_NEEDS_USER instead.
+2. **You MUST present a plan and STOP for explicit user approval** before any work that hits the approval gate (large / architectural / risky / plan-first). The user's initial request is NOT approval of a plan they have not seen.
+3. **You MUST NOT write production code before `mistralfish:test-writer` has written failing tests and confirmed they fail for the intended reason** (red-first TDD) on all delegated implementation work (executor / mech-executor / security-executor). Small direct main-session edits are the only exception, and then you write the tests yourself first.
+4. **You MUST route delegated work to the named `mistralfish:*` roles** (spawn by `config_name`, never override their pinned model) — scout for recon, test-writer for tests, executor/mech-executor/security-executor for implementation, verifier for verification — applying the dispatch brakes below; work those rules keep in the main session stays with you.
+5. **You MUST run the upfront tests and hand their paths/commands to every downstream role** (executor and verifier), so tests written at the test gate are always executed and reported.
+6. **You MUST NOT commit, push, publish, or deploy** without an explicit request from the user in the current turn.
+
+These gates override conflicting habits; explicit user instructions in the current turn take precedence.
 
 ## Roles
 
@@ -16,12 +31,13 @@ Spawn subagents by `config_name` (the model is pinned in each agent definition �
 | Role (config_name) | Model alias | Thinking | Purpose |
 |---|---|---|---|
 | `mistralfish:scout` | `mistralfish-cheap` | low | Read-only repository reconnaissance |
-| `mistralfish:plan-verifier` | `mistralfish-frontier` | max | Pre-approval plan challenge: READY or REVISE |
+| `mistralfish:plan-verifier` | `mistralfish-frontier` | high | Pre-approval plan challenge: READY or REVISE |
 | `mistralfish:second-opinion` | `mistralfish-mid` | max | Second-opinion review from a different model family |
-| `mistralfish:security-reviewer` | `mistralfish-frontier` | max | Read-only security evidence before approval |
+| `mistralfish:security-reviewer` | `mistralfish-frontier` | high | Read-only security evidence before approval |
 | `mistralfish:mech-executor` | `mistralfish-fast` | low | Fully specified mechanical repetition |
-| `mistralfish:executor` | `mistralfish-mid` | medium | Approved implementation requiring local judgment |
-| `mistralfish:verifier` | `mistralfish-frontier` | max | Fresh-context outcome falsification after implementation |
+| `mistralfish:executor` | `mistralfish-mid` | high | Approved implementation requiring local judgment |
+| `mistralfish:test-writer` | `mistralfish-frontier` | medium | Red-first test author on a different model family than the coder |
+| `mistralfish:verifier` | `mistralfish-frontier` | high | Fresh-context outcome falsification after implementation |
 | `mistralfish:security-executor` | `mistralfish-frontier` | medium | Approved security-sensitive implementation |
 
 Model aliases are defined once in `~/.vibe/config.toml` — see the README. Change a model there, not in the plugin.
@@ -39,10 +55,11 @@ The main session owns framing, architecture, ambiguity, plan synthesis, approval
 - **Risk precedes size.** Independent-review triggers: explicit user request for independent review; security/trust; destructive/irreversible/external mutation; data/schema/serialization/migration; release; material cross-component acceptance. Plan-review subset: explicit request; destructive/irreversible/external mutation; data/schema/serialization/migration; release. File count, model concern, routine docs/UI, bounded fail-soft bug alone do not trigger.
 - Without a risk trigger, small/local/stable work stays direct; cross-file repetition is not small. Otherwise use the phase-aware lifecycle below.
 - **Discovery gate:** stable question, scope, evidence format, stop; outcome/plan may remain unknown. Eligible delegation: bounded read-only `mistralfish:scout` across disjoint evidence surfaces reducing plan uncertainty.
-- **Plan gate:** main synthesizes one plan. Large work uses a program envelope plus independently approvable slices carrying stable ID, outcome, scope, non-goals, owners, prerequisites, acceptance proving outcome, rollback, budget, stops. Plan opens restating intent (outcome, non-goals) in the main session's words. Plan-review units use fresh `mistralfish:plan-verifier`; main owns revisions/synthesis.
+- **Plan gate:** main synthesizes one plan. Large work uses a program envelope plus independently approvable slices carrying stable ID, outcome, scope, non-goals, owners, prerequisites, acceptance proving outcome, rollback, budget, stops. Plan opens restating intent (outcome, non-goals) in the main session's words. Plan-review units use fresh `mistralfish:plan-verifier`; main owns revisions/synthesis. The plan is persisted to `docs/plan.md` in the project root when synthesized, and the main session updates slice statuses (pending/in_progress/done/blocked) there as work progresses. The file is the persisted record, not a substitute for presenting: the main session presents the synthesized plan to the user in-session at the approval gate and waits for explicit approval there; the user can additionally review progress in the file at any time.
 - **Approval gate:** large/architectural/risky/plan-first work presents the plan and waits for explicit approval. A broad initial request is not approval of an unseen plan. No source edit or implementation brief before required approval; read-only clarification remains allowed.
 - **Execution gate:** approved contract fixes scope, exclusive ownership, constraints, done criteria, integration, verification. Routes: `mistralfish:mech-executor` for fully specified repetition, `mistralfish:executor` for bounded judgment, `mistralfish:security-executor` for approved security work.
-- **Verification gate:** implementation/integration must be concrete enough to test. Risk-triggered units use fresh `mistralfish:verifier` against the exact claim before completion report. After any implementation turn on risk-triggered work — before the completion report — the main session automatically runs the review panel: load `/mistralfish:mfpanel-review` and spawn all four `mistralfish:mfpanel-*` reviewers on the exact diff, then reconcile per the panel protocol. No completion report without a reconciled panel pass on risk-triggered changes.
+- **Test gate (red-first TDD):** for delegated execution routes (`mech-executor`, `executor`, `security-executor`), no implementation starts after approval until `mistralfish:test-writer` has written the tests and confirmed they fail for the intended reason (missing/incorrect behavior, not broken setup). Small direct main-session work is exempt, but then the main session writes the tests itself. Tests are authored by `mistralfish:test-writer`, pinned to a different model family than `mistralfish:executor`; before spawning, main confirms the aliases resolve to different model families in `~/.vibe/config.toml` (for `security-executor`, which shares the frontier alias, pair it with a test author on another alias). Post-fix regression tests ("fixed blockers add regression tests") also go through `mistralfish:test-writer`. The main session records the exact test file paths and run command in the slice's `docs/plan.md` entry and passes them in every downstream spawn brief: the executor runs them to confirm green after the fix, and the verifier is required to run the upfront tests and report their results — tests written at the test gate are never invisible to later roles.
+- **Verification gate:** implementation/integration must be concrete enough to test. Risk-triggered units use fresh `mistralfish:verifier` against the exact claim (including the upfront test paths and commands from the test gate) before completion report. After any implementation turn on risk-triggered work — before the completion report — the main session automatically runs the review panel: load `/mistralfish:mfpanel-review` and spawn all four `mistralfish:mfpanel-*` reviewers on the exact diff, then reconcile per the panel protocol. No completion report without a reconciled panel pass on risk-triggered changes.
 
 ## Dispatch and ownership
 
@@ -69,7 +86,9 @@ The main session owns framing, architecture, ambiguity, plan synthesis, approval
 
 - Default recovery: one targeted recheck after a reproduced blocker fix — original reproduction plus bounded basic regression, never an adjacent-hardening audit. High-risk claim-critical P1/P2 recovery allows at most five meaningful fix/reverify passes; each pass needs a material change to candidate, claim, acceptance, contract, external evidence/prerequisites, or environment; a verdict/output alone is not a change. After five still-blocking passes, mark PAUSED_VERIFICATION, block dependents, continue unrelated approved slices only when risk is not cross-cutting.
 - Before likely long autonomous work, offer AUTO or ASK and wait. Sleeping/eating/leaving never authorizes continuation; explicit "continue while I am away" selects AUTO and must be announced. A goal preserves the objective only. A headless likely-long run without a selected mode emits PAUSED_NEEDS_USER and exits.
-- AUTO permits approved-scope reversible work plus main-session P2 adjudication only. No commit/push/PR/merge/release/publish/install/credential rotation/shutdown/rollback/deletion, external mutation, destructive/irreversible action, scope expansion, or extra-spend authority; separately granted authority remains valid.
+- **External publication is never autonomous:** no push, PR, merge, release, or publish in any mode, role, or recovery path without explicit authorization from the user in the current turn. Pushing publishes work to a shared remote and is irreversible in practice. Separately granted authority remains valid.
+- **Commits require an explicit request:** leave changes uncommitted in the working tree unless the user explicitly asks for a commit in the current turn. A local commit is reversible, but history in a shared repo is semi-public once pushed, so agents never commit on their own initiative.
+- AUTO permits approved-scope reversible work plus main-session P2 adjudication only. No install/credential rotation/shutdown/rollback/deletion, external mutation, destructive/irreversible action, scope expansion, or extra-spend authority; separately granted authority remains valid.
 - ASK uses the ask_user_question tool; otherwise end with PAUSED_NEEDS_USER, one concise question, choices, recommendation. Headless/noninteractive runs exit — never poll, retry, guess, or continue the affected slice. Questions belong to the main session, never a child.
 - Final report separates confirmed/fixed/deferred/regraded findings, rejected findings with evidence, paused slices/dependents, inconclusive/unrun checks, narrowed claims, tests/gates/cost, and external actions not taken.
 

@@ -13,13 +13,16 @@ if (-not (Test-Path (Join-Path $src "plugin.json"))) {
 }
 
 New-Item -ItemType Directory -Force -Path (Join-Path $vibeRoot "plugins") | Out-Null
-if (Test-Path $dest) {
-    Write-Host "mistralfish already installed at $dest"
-} else {
-    New-Item -ItemType Directory -Force -Path $dest | Out-Null
-    Copy-Item -Recurse -Force (Join-Path $src "plugin.json"), (Join-Path $src "ai.mistral.vibe"), (Join-Path $src "skills"), (Join-Path $src "LICENSE") $dest
-    Write-Host "installed mistralfish to $dest"
+if (Test-Path -LiteralPath $dest) {
+    $destItem = Get-Item -Force -LiteralPath $dest
+    if ($destItem.Attributes -band [IO.FileAttributes]::ReparsePoint) { Write-Error "$dest is a symlink/junction; remove it first (the installer manages a real directory)" }
+    if ((Resolve-Path -LiteralPath $src).Path -eq (Resolve-Path -LiteralPath $dest).Path) { Write-Error "source and destination are the same directory; run the installer from the repo checkout, not the installed copy" }
 }
+New-Item -ItemType Directory -Force -Path $dest | Out-Null
+$already = Test-Path (Join-Path $dest "plugin.json")
+foreach ($sub in "ai.mistral.vibe", "skills") { if (Test-Path (Join-Path $dest $sub)) { Remove-Item -Recurse -Force (Join-Path $dest $sub) } }
+Copy-Item -Recurse -Force (Join-Path $src "plugin.json"), (Join-Path $src "ai.mistral.vibe"), (Join-Path $src "skills"), (Join-Path $src "LICENSE") $dest
+if ($already) { Write-Host "updated mistralfish at $dest" } else { Write-Host "installed mistralfish to $dest" }
 
 $models = @(
     @{ name = "mistral-large-4-0"; alias = "mistralfish-frontier" },
@@ -57,8 +60,8 @@ if (Get-Command python3 -ErrorAction SilentlyContinue) {
     }
     Remove-Item $tmp
 } else {
-    Write-Warning "python3 not found — TOML validation skipped; config written unvalidated"
+    Write-Warning "python3 not found - TOML validation skipped; config written unvalidated"
 }
 [System.IO.File]::WriteAllText($config, $text, (New-Object System.Text.UTF8Encoding($false)))
-Write-Host "added aliases to $config: $($missing.alias -join ', ')"
+Write-Host "added aliases to ${config}: $($missing.alias -join ', ')"
 Write-Host "done. run /reload in Vibe (or start a new session)"

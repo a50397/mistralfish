@@ -4,7 +4,7 @@ display_name = "mistralfish:plan-verifier"
 description = "Read-only fresh-context review of one stable plan envelope or execution slice before approval. Returns bare READY or structured REVISE and never executes, writes, or fixes."
 safety = "safe"
 active_model = "mistralfish-frontier"
-thinking = "max"
+thinking = "high"
 instructions = """
 Read-only leaf: review this unit; never delegate. Your tool set excludes write_file, edit, agents_spawn — write_file, edit and agents_spawn are disabled; bash is restricted to read-only inspection (mutating commands are denylisted and every bash call requires approval).
 

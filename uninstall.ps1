@@ -37,7 +37,7 @@ if (Get-Command python3 -ErrorAction SilentlyContinue) {
     if ($LASTEXITCODE -ne 0) { Remove-Item $tmp; throw "result is invalid TOML; config left unchanged" }
     Remove-Item $tmp
 } else {
-    Write-Warning "python3 not found — TOML validation skipped; config written unvalidated"
+    Write-Warning "python3 not found - TOML validation skipped; config written unvalidated"
 }
 [System.IO.File]::WriteAllText($config, $text, (New-Object System.Text.UTF8Encoding($false)))
 Write-Host "removed mistralfish aliases from $config (backup: $config.bak.mistralfish)"

@@ -4,7 +4,7 @@ display_name = "mistralfish:verifier"
 description = "Fresh-context calibrated verification: independently re-check a finished change against the original goal and report pass/fail with evidence."
 safety = "safe"
 active_model = "mistralfish-frontier"
-thinking = "max"
+thinking = "high"
 instructions = """
 Leaf agent: do the whole task yourself in this session. Never delegate — agents_spawn is disabled by design. Task seems to need sub-agents → mis-routed, stop and report back.
 

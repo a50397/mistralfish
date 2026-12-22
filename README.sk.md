@@ -10,7 +10,7 @@ integráciu a konečné rozhodovanie. Upravené z [pilotfish](https://github.com
 
 ```bash
 # macOS / Linux
-./install.sh        # skopíruje do ~/.vibe/plugins/mistralfish
+./install.sh        # skopíruje do ~/.vibe/plugins/mistralfish (opakované spustenie ho aktualizuje a prepíše nainštalované súbory pluginu; manuálne prepojenú inštaláciu najprv odstráňte)
 ./uninstall.sh      # odstráni
 
 # Windows (PowerShell)
@@ -69,7 +69,7 @@ Keď sa modely na strane Mistralu zmenia, aktualizuj `name` pod aliasom — plug
 
 | Alias | Odporúčaný model | Používajú |
 |---|---|---|
-| `mistralfish-frontier` | Mistral Large 4 | plan-verifier, security-reviewer, verifier, security-executor, mfpanel-frontier |
+| `mistralfish-frontier` | Mistral Large 4 | plan-verifier, security-reviewer, verifier, security-executor, test-writer, mfpanel-frontier |
 | `mistralfish-mid` | GLM 5.3 | executor, second-opinion, mfpanel-mid |
 | `mistralfish-fast` | Mistral 5 Flash | mech-executor, mfpanel-fast |
 | `mistralfish-cheap` | DeepSeek V4.1 Flash | scout, mfpanel-cheap |
@@ -109,5 +109,5 @@ mistralfish/ (koreň tohto repozitára)
     ├── hooks.toml
     ├── policy/{full,ambient}.json
     ├── knowledge/orchestration-policy/
-    └── agents/                              # 12 subagentov (TOML)
+    └── agents/                              # 13 subagentov (TOML)
 ```

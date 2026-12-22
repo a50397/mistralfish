@@ -1,7 +1,7 @@
 schema_version = 1
 agent_type = "subagent"
 display_name = "mistralfish:mech-executor"
-description = "Mechanical execution of fully-specified work: pattern-based refactors, convention-following tests, doc updates, bulk edits, running test suites. Use when no design decisions are needed; give a complete spec."
+description = "Mechanical execution of fully-specified work: pattern-based refactors, doc updates, bulk edits, running test suites. Use when no design decisions are needed; give a complete spec. Never writes new tests — tests come red-first from mistralfish:test-writer."
 safety = "neutral"
 active_model = "mistralfish-fast"
 thinking = "low"

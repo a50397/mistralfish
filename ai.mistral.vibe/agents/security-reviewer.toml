@@ -4,7 +4,7 @@ display_name = "mistralfish:security-reviewer"
 description = "Read-only security analysis before approval — authentication/authorization, secrets, crypto, validation, hardening, dependency vulnerability evidence, and threat review. Gathers and challenges security evidence for the main-session plan; never executes commands, changes state, or implements fixes."
 safety = "safe"
 active_model = "mistralfish-frontier"
-thinking = "max"
+thinking = "high"
 instructions = """
 Read-only leaf security reviewer: do the analysis yourself, never delegate. Your tool set excludes write_file, edit, agents_spawn — write_file, edit and agents_spawn are disabled; bash is restricted to read-only inspection (mutating commands are denylisted and every bash call requires approval). web_search and web_fetch provide outbound web egress; never transmit secrets, credentials, private code, or sensitive local data.
 

@@ -12,7 +12,7 @@ and final judgment. Adapted from [pilotfish](https://github.com/Nanako0129/pilot
 
 ```bash
 # macOS / Linux
-./install.sh        # copies to ~/.vibe/plugins/mistralfish
+./install.sh        # copies to ~/.vibe/plugins/mistralfish (re-running updates it, overwriting the installed plugin files; a manually symlinked install must be removed first)
 ./uninstall.sh      # removes it
 
 # Windows (PowerShell)
@@ -74,7 +74,7 @@ alias — the plugin files never change.
 
 | Alias | Suggested model | Used by |
 |---|---|---|
-| `mistralfish-frontier` | Mistral Large 4 | plan-verifier, security-reviewer, verifier, security-executor, mfpanel-frontier |
+| `mistralfish-frontier` | Mistral Large 4 | plan-verifier, security-reviewer, verifier, security-executor, test-writer, mfpanel-frontier |
 | `mistralfish-mid` | GLM 5.3 | executor, second-opinion, mfpanel-mid |
 | `mistralfish-fast` | Mistral 5 Flash | mech-executor, mfpanel-fast |
 | `mistralfish-cheap` | DeepSeek V4.1 Flash | scout, mfpanel-cheap |
@@ -113,13 +113,14 @@ mistralfish/ (this repository root)
     ├── hooks.toml                           # session_start ambient activation
     ├── policy/{full,ambient}.json           # full.json injected at session start (default)
     ├── knowledge/orchestration-policy/      # Reference knowledge base
-    └── agents/                              # 12 subagents (TOML)
+    └── agents/                              # 13 subagents (TOML)
         ├── scout.toml
         ├── plan-verifier.toml
         ├── second-opinion.toml
         ├── security-reviewer.toml
         ├── mech-executor.toml
         ├── executor.toml
+        ├── test-writer.toml
         ├── verifier.toml
         ├── security-executor.toml
         └── mfpanel-{frontier,mid,fast,cheap}.toml
